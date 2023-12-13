@@ -1,11 +1,9 @@
 <template>
   <v-app-bar app clipped-left clipped-right color="primary" dark>
     <v-toolbar-title class="align-center d-flex">
-      <span class="logo-icon">
-        <img src="../../assets/logo-light-icon.png" />
-      </span>
+
       <span class="logo-text ml-2">
-        <h3>BANK</h3>
+        <h3>Welcome</h3>
       </span>
     </v-toolbar-title>
     <v-app-bar-nav-icon

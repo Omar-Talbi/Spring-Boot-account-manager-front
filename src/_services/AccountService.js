@@ -32,6 +32,8 @@ function deleteAccount(id) {
     return fetch(`${api.path}/accounts/${id}`, requestOptions);
 }
 
+
+
 function handleResponse(response) {
     return response.text().then(text => {
         const data = text && JSON.parse(text);

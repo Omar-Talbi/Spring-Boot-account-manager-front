@@ -1,6 +1,6 @@
 <template>
 <div style="width: 100%">
-    <v-data-table :headers="headers" :items="accounts" sort-by="calories" class="elevation-1">
+    <v-data-table :headers="headers" :items="accounts" :hide-default-footer="true" sort-by="calories" class="elevation-1">
         <template v-slot:top>
             <v-toolbar flat>
                 <v-toolbar-title>Accounts</v-toolbar-title>
@@ -73,7 +73,7 @@
             {{ item.createdAt | formatDate }}
         </template>
         <template v-slot:item.updatedAt="{ item }">
-            {{ item.client.updatedAt | formatDate }}
+            {{ item.updatedAt | formatDate }}
         </template>
         <template v-slot:item.actions="{ item }">
             <v-icon small class="mr-2" @click="editItem(item)"> mdi-pencil </v-icon>
@@ -220,7 +220,7 @@ export default {
             this.enableOperation = true;
             this.dialog = true;
         },
-
+       
         deleteItem(item) {
             this.editedIndex = this.accounts.indexOf(item);
             this.editedItem = Object.assign({}, item);
@@ -257,6 +257,9 @@ export default {
                 return
             if (this.editedIndex > -1) {
                 Object.assign(this.accounts[this.editedIndex], this.editedItem);
+                accountService.save(this.editedItem).then((response) => {
+                    this.accounts[this.editedIndex] = response.data;
+                });
             } else {
                 accountService.save(this.editedItem).then((response) => {
                     this.accounts.push(response.data);

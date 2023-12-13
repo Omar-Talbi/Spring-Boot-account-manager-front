@@ -2,9 +2,7 @@
   <div>
     <div id="formWrapper">
       <div id="form">
-        <div class="logo">
-          <img src="logo.png" style="width: 100px" alt="" />
-        </div>
+
         <div class="form-item">
           <p class="formLabel">UserName</p>
           <input
